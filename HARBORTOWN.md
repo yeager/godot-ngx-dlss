@@ -57,3 +57,14 @@ been replaced by this branch.
 Verification details and limitations are tracked in the
 [game review](https://github.com/yeager/harbortownrollabout/blob/main/docs/test-reviews/godot-occlusion-far-plane-fixed-20261212.md)
 and [native profiling report](https://github.com/yeager/harbortownrollabout/blob/main/docs/test-reviews/native-render-cost-20261212.md).
+
+
+## Matched desktop builds for the game
+
+The dedicated `Harbortown engine builds` workflow builds the Linux editor and
+matched Linux/Windows/macOS debug and release templates. Engine prerelease tags
+start with `harbortown-4.8-rc2-`. The first build uses engine status
+`rc2_harbortown1`, so its templates do not overwrite official RC2 templates.
+Artifacts contain source metadata and SHA-256 checksums. The game must pin the
+published revision and asset hashes before switching its local editor or CI.
+No automatic upstream PR is configured or requested.
