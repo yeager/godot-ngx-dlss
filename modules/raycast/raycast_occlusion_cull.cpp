@@ -151,6 +151,10 @@ void RaycastOcclusionCull::RaycastHZBuffer::_generate_camera_rays(const CameraRa
 			tile.ray.dir_z[j] = dir.z;
 
 			tile.ray.tfar[j] = p_data->z_far;
+			// The far limit is a camera-space plane, not a radial distance.
+			if (!p_data->camera_orthogonal) {
+				tile.ray.tfar[j] /= dir.dot(p_data->camera_dir);
+			}
 			tile.ray.time[j] = 0.0f;
 
 			tile.ray.flags[j] = 0;
